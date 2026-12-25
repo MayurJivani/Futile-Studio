@@ -22,12 +22,14 @@ const MAX_PER_ROOM = 40; // beyond this the page is soup anyway
 const MAX_PAYLOAD = 256; // bytes; a move message is ~40
 const MIN_MS_BETWEEN = 35; // ~28 msg/s ceiling per socket
 const IDLE_MS = 60_000; // drop a socket that stops answering pings
+const MAX_NEW_NAMES_PER_MIN = 30; // every hello without a token is a new visitor row
 
 /** Paper-friendly cursor colours, picked to read on the kraft ground. */
 const COLOURS = 8;
 
 const rooms = new Map(); // path -> Set<ws>
 const perIp = new Map(); // ip -> count
+const fresh = new Map(); // ip -> { n, since }, new visitor names handed out this minute
 
 let seq = 0;
 const nextId = () => `c${(++seq).toString(36)}${Math.random().toString(36).slice(2, 5)}`;
@@ -93,7 +95,18 @@ function broadcast(room, obj, except) {
 	}
 }
 
+function newName(ip) {
+	const now = Date.now();
+	const c = fresh.get(ip);
+	if (!c || now - c.since > 60_000) fresh.set(ip, { n: 1, since: now });
+	else if (++c.n > MAX_NEW_NAMES_PER_MIN) return false;
+	return true;
+}
+
 function leave(ws) {
+	/* 'error' is followed by 'close': count the socket out once, or the per-IP cap drifts open */
+	if (ws.left) return;
+	ws.left = true;
 	const peers = rooms.get(ws.room);
 	if (peers) {
 		peers.delete(ws);
@@ -184,7 +197,9 @@ export function attachPresence(server, { allowedOrigin, trustProxy = false, vote
 				/* The visitor's name is the server's to give: the client only
 				   hands back the token it was given last time, if any. */
 				let you = null;
-				if (visitors) {
+				/* a script looping hellos would fill the visitors table; past the budget a
+				   newcomer stays nameless, so a shared address never loses presence itself */
+				if (visitors && (visitors.nameOf(msg.token) || newName(ws.ip))) {
 					try {
 						you = visitors.claim(msg.token);
 						ws.name = you.name;
@@ -318,6 +333,8 @@ export function attachPresence(server, { allowedOrigin, trustProxy = false, vote
 
 	// Drop sockets that stopped answering rather than letting rooms fill with ghosts.
 	const beat = setInterval(() => {
+		const stale = Date.now() - 60_000;
+		for (const [ip, c] of fresh) if (c.since < stale) fresh.delete(ip);
 		for (const ws of wss.clients) {
 			if (!ws.alive) {
 				ws.terminate();
