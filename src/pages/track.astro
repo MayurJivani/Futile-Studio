@@ -61,7 +61,9 @@ import { url } from '../lib/url.js';
 
 	async function load() {
 		if (!/^[a-f0-9]{24}$/.test(code)) {
-			status.textContent = 'That is not a tracking code. It is the long one in the link on your receipt.';
+			status.textContent = code
+				? 'That is not a tracking code. It is the long one in the link on your receipt.'
+				: 'No card to look up. Open the tracking link on your postcard receipt to see where it is.';
 			return;
 		}
 		const res = await fetch(`${API_BASE}/api/postcards/track/${code}`).catch(() => null);
