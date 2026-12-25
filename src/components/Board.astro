@@ -228,7 +228,9 @@ const DROPS = [0, 1.6, 0.6, 2.2, 0.2, 1.1];
 	let saved: string | null = null;
 	try {
 		saved = localStorage.getItem(KEY);
-	} catch {}
+	} catch {
+		/* storage blocked: fall back to the width */
+	}
 	setView(
 		saved === 'register' || saved === 'collection'
 			? saved
@@ -243,7 +245,9 @@ const DROPS = [0, 1.6, 0.6, 2.2, 0.2, 1.1];
 			setView(b.dataset.view!, true);
 			try {
 				localStorage.setItem(KEY, b.dataset.view!);
-			} catch {}
+			} catch {
+				/* not remembered, still switched */
+			}
 		}),
 	);
 	/* Without the script there is one view, so the switch only appears with it. */
