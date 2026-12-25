@@ -47,7 +47,7 @@ router.get('/', async (req, res, next) => {
 			}
 		}
 		res.setHeader('Cache-Control', 'no-cache');
-		res.json({ musicDir: MUSIC_DIR, albums });
+		res.json({ albums });
 	} catch (err) {
 		next(err);
 	}

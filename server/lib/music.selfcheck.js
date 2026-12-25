@@ -60,6 +60,7 @@ try {
 	const real = await fetch(`${base}/cover?album=Real%20Album`);
 	assert.equal(real.status, 200, 'a real album has its cover');
 	assert.equal(real.headers.get('content-type'), 'image/jpeg');
+	assert.ok(!JSON.stringify(await (await fetch(base)).json()).includes(dir), 'the catalog does not reveal where the files live');
 } finally {
 	server.close();
 	fs.rmSync(dir, { recursive: true, force: true });
