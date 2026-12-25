@@ -19,6 +19,11 @@ import { url } from '../lib/url.js';
 			<h1 class="tr-title">Tracking <span data-no></span></h1>
 			<p class="tr-status" id="tr-status" role="status">Looking for your card…</p>
 			<p class="tr-eta" data-eta></p>
+			<form class="tr-find" id="tr-find" hidden>
+				<label class="label" for="tr-code">Tracking link or code</label>
+				<input id="tr-code" name="c" type="text" autocomplete="off" spellcheck="false" required />
+				<button class="btn" type="submit">Track it</button>
+			</form>
 		</header>
 
 		<div class="tr-body" id="tr-body" hidden>
@@ -59,16 +64,28 @@ import { url } from '../lib/url.js';
 	const when = (t: number) => new Date(t).toLocaleString(undefined, { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
 	const day = (t: number | string) => new Date(t).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
 
+	/* a pasted receipt link or a bare code: the 24 hex characters are all that matter */
+	const find = $('#tr-find') as HTMLFormElement;
+	find.addEventListener('submit', (e) => {
+		e.preventDefault();
+		const input = find.elements.namedItem('c') as HTMLInputElement;
+		const found = input.value.toLowerCase().match(/[a-f0-9]{24}/)?.[0];
+		if (found) location.search = `?c=${found}`;
+		else status.textContent = 'That is not a tracking code. It is the long one in the link on your receipt.';
+	});
+
 	async function load() {
 		if (!/^[a-f0-9]{24}$/.test(code)) {
 			status.textContent = code
 				? 'That is not a tracking code. It is the long one in the link on your receipt.'
 				: 'No card to look up. Open the tracking link on your postcard receipt to see where it is.';
+			find.hidden = false;
 			return;
 		}
 		const res = await fetch(`${API_BASE}/api/postcards/track/${code}`).catch(() => null);
 		if (!res?.ok) {
 			status.textContent = res?.status === 404 ? 'No card with that tracking code. It may have been taken out of the box.' : 'Could not reach the post office. Try again in a moment.';
+			find.hidden = res?.status !== 404;
 			return;
 		}
 		const { card } = await res.json();
@@ -168,6 +185,31 @@ import { url } from '../lib/url.js';
 	}
 	.tr-eta {
 		color: var(--ink-soft);
+	}
+	.tr-find {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem;
+		max-width: 34rem;
+		margin-top: 1rem;
+	}
+	.tr-find[hidden] {
+		display: none;
+	}
+	.tr-find .label {
+		flex-basis: 100%;
+	}
+	.tr-find input {
+		flex: 1 1 14rem;
+		width: 0;
+		min-width: 0;
+		padding: 0.6rem 0.75rem;
+		font: inherit;
+		color: var(--ink);
+		background: var(--paper);
+		border: 1px solid var(--ink-faint);
+		border-radius: 3px;
 	}
 	.tr-body {
 		display: grid;
