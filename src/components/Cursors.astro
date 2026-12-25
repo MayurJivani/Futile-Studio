@@ -139,6 +139,8 @@
 			});
 
 			const shut = () => {
+				/* a socket closed by a quick tab switch reports late; it must not tear down its successor */
+				if (socket !== ws) return;
 				window.removeEventListener('pointermove', onMove);
 				cancelAnimationFrame(raf);
 				clearAll();
