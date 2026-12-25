@@ -15,6 +15,7 @@ import {
 	isAudio,
 	isNativeFormat,
 	listAlbums,
+	getAlbum,
 	findAlbumCover,
 	placeholderCover,
 	resolveMusicPath,
@@ -136,9 +137,14 @@ async function thumbOrCache(payload, album, size) {
 	return thumb;
 }
 
+/* The sizes the shelf and the tape deck ask for. Anything else is the original:
+   a free size would let anyone have ffmpeg render a 100000px JPEG. */
+const THUMB_SIZES = new Set([300, 400, 800]);
+export const thumbSize = (s) => (THUMB_SIZES.has(Number(s)) ? Number(s) : 0);
+
 router.get('/cover', async (req, res, next) => {
 	const album = String(req.query.album || '');
-	const size = Number(req.query.s) || 0;
+	const size = thumbSize(req.query.s);
 	if (!album) return res.status(400).json({ error: 'Missing album' });
 
 	const key = size ? `${album}@${size}` : album;
@@ -148,6 +154,8 @@ router.get('/cover', async (req, res, next) => {
 	}
 
 	try {
+		/* only albums on the shelf: anything else would search iTunes and fill the caches on a stranger's say */
+		if (!(await getAlbum(album))) return res.status(404).json({ error: 'No such album' });
 		let payload = null;
 		const disk = await findAlbumCover(album);
 		if (disk) {
@@ -259,25 +267,27 @@ router.get('/stream', async (req, res, next) => {
 	});
 });
 
+/** [start, end] for a Range header, null for no usable range (send it all), false when unsatisfiable. */
+export function parseRange(range, total) {
+	const m = /^bytes=(\d*)-(\d*)$/.exec(String(range ?? '').trim());
+	if (!m || (m[1] === '' && m[2] === '')) return null;
+	/* `bytes=-500` is the last 500 bytes, not the first */
+	const start = m[1] !== '' ? Number(m[1]) : Math.max(0, total - Number(m[2]));
+	const end = m[1] !== '' && m[2] !== '' ? Math.min(Number(m[2]), total - 1) : total - 1;
+	if (!Number.isFinite(start) || start > end || start >= total) return false;
+	return [start, end];
+}
+
 // Serve raw file bytes with HTTP Range support so seeking is lossless and
 // doesn't require downloading the whole file. Streaming through the tokenized
 // route (instead of a static /music mount) is what kills direct downloads.
 function streamRaw(req, res, abs, total, ext) {
-	const range = req.headers.range;
-	let startByte = 0;
-	let endByte = total - 1;
-
-	if (range) {
-		const m = /^bytes=(\d*)-(\d*)$/.exec(String(range).trim());
-		if (m && (m[1] !== '' || m[2] !== '')) {
-			startByte = m[1] !== '' ? Number(m[1]) : 0;
-			endByte = m[2] !== '' ? Math.min(Number(m[2]), total - 1) : total - 1;
-			if (!Number.isFinite(startByte) || startByte > endByte || startByte >= total) {
-				res.status(416).setHeader('Content-Range', `bytes */${total}`).end();
-				return;
-			}
-		}
+	const range = parseRange(req.headers.range, total);
+	if (range === false) {
+		res.status(416).setHeader('Content-Range', `bytes */${total}`).end();
+		return;
 	}
+	const [startByte, endByte] = range || [0, total - 1];
 
 	res.status(range ? 206 : 200);
 	res.setHeader('Content-Type', mimeForExt(`.${ext}`));
