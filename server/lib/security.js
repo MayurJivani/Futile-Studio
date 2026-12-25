@@ -57,8 +57,9 @@ export function issueCsrfToken(session) {
 }
 
 export function requireCsrf(req, res, next) {
-	const provided = req.get('x-csrf-token');
-	if (!provided || !req.session.csrfToken || provided !== req.session.csrfToken) {
+	const provided = Buffer.from(req.get('x-csrf-token') || '');
+	const expected = Buffer.from(req.session?.csrfToken || '');
+	if (!expected.length || provided.length !== expected.length || !crypto.timingSafeEqual(provided, expected)) {
 		return res.status(403).json({ error: 'Invalid or missing CSRF token' });
 	}
 	next();
