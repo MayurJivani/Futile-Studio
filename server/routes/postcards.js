@@ -4,7 +4,7 @@
    card's random tracking code, which only its sender's receipt shows. */
 
 import express, { Router } from 'express';
-import rateLimit from 'express-rate-limit';
+import { rateLimit } from 'express-rate-limit';
 import multer from 'multer';
 import path from 'node:path';
 import fs from 'node:fs/promises';
