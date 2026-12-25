@@ -2,6 +2,12 @@
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { validatePostcard, makePostcards, MIN_MS_ON_PAGE, countryOf, journey } from './postcards.js';
+import { kinds } from '../../src/data/postcards.js';
+
+/* prompts: no repeats across the whole desk, none blank, none with an em dash */
+const prompts = kinds.flatMap((k) => k.prompts);
+assert.equal(new Set(prompts.map((p) => p.toLowerCase().replace(/[^a-z ]/g, ''))).size, prompts.length, 'no repeated prompts');
+assert.ok(prompts.every((p) => p.trim() && p.length <= 80 && !p.includes('\u2014')), 'prompts are short, plain lines');
 
 const good = { kind: 'hello', message: 'Hi there', signed: 'Ana', reply: 'ana@example.com', elapsed: MIN_MS_ON_PAGE + 1 };
 assert.ok(validatePostcard(good).ok, 'a normal card passes');

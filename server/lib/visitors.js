@@ -22,11 +22,17 @@ export const ADJECTIVES = [
 	'Sentient', 'Silly', 'Sleepy', 'Chaotic', 'Curious', 'Grumpy', 'Polite', 'Wobbly', 'Sneaky', 'Cosmic',
 	'Fuzzy', 'Brave', 'Dramatic', 'Tiny', 'Quiet', 'Restless', 'Lucky', 'Feral', 'Gentle', 'Dizzy',
 	'Hungry', 'Nervous', 'Sparkly', 'Soggy', 'Rusty', 'Velvet', 'Stubborn', 'Jolly', 'Moody', 'Spicy',
+	'Breezy', 'Clumsy', 'Cheeky', 'Crispy', 'Dapper', 'Witty', 'Frosty', 'Lanky', 'Groovy', 'Humble',
+	'Jazzy', 'Mellow', 'Mighty', 'Nimble', 'Peppy', 'Plucky', 'Quirky', 'Rowdy', 'Snappy', 'Spooky',
+	'Squishy', 'Sunny', 'Thrifty', 'Wistful', 'Noble', 'Bouncy', 'Toasty', 'Royal', 'Fancy', 'Gallant',
 ];
 export const NOUNS = [
 	'Cat', 'Cucumber', 'Moth', 'Pigeon', 'Toaster', 'Walrus', 'Pickle', 'Otter', 'Teapot', 'Badger',
 	'Comet', 'Noodle', 'Raccoon', 'Kettle', 'Penguin', 'Cactus', 'Goose', 'Turnip', 'Lobster', 'Owl',
 	'Sock', 'Pebble', 'Ferret', 'Muffin', 'Hedgehog', 'Snail', 'Radish', 'Yeti', 'Crumpet', 'Gecko',
+	'Beetle', 'Biscuit', 'Bagel', 'Capybara', 'Dumpling', 'Falcon', 'Flamingo', 'Gnome', 'Heron', 'Koala',
+	'Lantern', 'Llama', 'Mango', 'Marmot', 'Narwhal', 'Octopus', 'Pancake', 'Parsnip', 'Puffin', 'Quokka',
+	'Robin', 'Squid', 'Tortoise', 'Toucan', 'Waffle', 'Wombat', 'Yak', 'Zebra', 'Acorn', 'Beaver',
 ];
 
 const RELEASE_DAYS = 30;

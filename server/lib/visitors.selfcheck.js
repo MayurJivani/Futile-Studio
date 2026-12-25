@@ -8,16 +8,23 @@ import { makeVisitors, nameProblem, ADJECTIVES, NOUNS } from './visitors.js';
 const db = new DatabaseSync(':memory:');
 const v = makeVisitors(db);
 
-/* 2,000 arrivals, more than the 900 plain pairs there are: every name distinct,
+/* the word lists: no repeats, and any pair plus a three-digit suffix still fits a name */
+for (const list of [ADJECTIVES, NOUNS]) {
+	assert.equal(new Set(list.map((w) => w.toLowerCase())).size, list.length, 'no repeated words');
+	assert.ok(list.every((w) => /^[A-Z][a-z]+$/.test(w)), 'one capitalised word each');
+}
+for (const a of ADJECTIVES) for (const n of NOUNS) assert.equal(nameProblem(`${a}${n}999`), null, `${a}${n} is a valid name`);
+
+/* More arrivals than there are plain pairs: every name distinct,
    case-insensitively, and the overflow gets suffixed rather than refused. */
+const ARRIVALS = ADJECTIVES.length * NOUNS.length + 400;
 const names = new Set();
-for (let i = 0; i < 2000; i++) {
+for (let i = 0; i < ARRIVALS; i++) {
 	const { name } = v.claim(null);
 	assert.ok(!names.has(name.toLowerCase()), `unique: ${name}`);
 	names.add(name.toLowerCase());
 }
-assert.equal(names.size, 2000, '2000 visitors, 2000 names');
-assert.ok(ADJECTIVES.length * NOUNS.length < 2000, 'the run really exhausted the plain pairs');
+assert.equal(names.size, ARRIVALS, 'one name per visitor');
 
 /* A forced collision: a generator that always says the same thing. */
 const stuck = makeVisitors(new DatabaseSync(':memory:'), { rnd: () => 0 });
