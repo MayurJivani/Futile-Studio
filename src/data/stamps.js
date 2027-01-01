@@ -25,6 +25,25 @@ const OCHRE = '#c98a2b';
 const BLUE = '#2f5d8a';
 const PAPER = '#f6f1e4';
 const CREAM = '#efe6cf';
+/* Thematic papers: each stamp is printed on its project's own colour, not on white. */
+const VERDIGRIS = '#2d6a5d';
+const RUST = '#d0682f';
+const VINYL = '#17151a';
+const TICKER = '#123a2b';
+const NIGHT = '#2b2452';
+const STREAM = '#4b2f91';
+const LOUNGE = '#6e1d34';
+const BLEEP = '#c23a2c';
+const HOTPINK = '#e2407c';
+const YELLOW = '#f3d13c';
+const MEADOW = '#2f5a3f';
+const CLUB = '#1b1326';
+const PINK = '#ff4d92';
+const MUSTARD = '#dba631';
+const CORK = '#8a5a34';
+const LEATHER = '#5b3a22';
+const AIRMAIL = '#2f55c4';
+const PLUM = '#6f3462';
 
 const opened = (name) => `Open ${name} from anywhere on the site, or find the stamp tucked into its spread.`;
 
@@ -35,7 +54,7 @@ export const stamps = [
 		project: 'patina',
 		title: 'Patina',
 		motif: 'patina',
-		palette: [PAPER, FOREST, OCHRE],
+		palette: [VERDIGRIS, CREAM, RUST],
 		format: 'portrait',
 		denom: '4096',
 		serial: 'FS-001',
@@ -77,7 +96,7 @@ export const stamps = [
 		project: 'chorusify',
 		title: 'Chorusify',
 		motif: 'chorusify',
-		palette: [PAPER, BLUE, RED],
+		palette: [VINYL, CREAM, RED],
 		format: 'tall',
 		denom: '10♪',
 		serial: 'FS-004',
@@ -91,7 +110,7 @@ export const stamps = [
 		project: 'haggle',
 		title: 'Haggle',
 		motif: 'haggle',
-		palette: [CREAM, BLUE, RED],
+		palette: [TICKER, CREAM, LIME],
 		format: 'portrait',
 		denom: '€500',
 		serial: 'FS-005',
@@ -105,7 +124,7 @@ export const stamps = [
 		project: 'knock',
 		title: 'Knock',
 		motif: 'knock',
-		palette: [PAPER, INK, LIME],
+		palette: [NIGHT, CREAM, LIME],
 		format: 'square',
 		denom: '18kHz',
 		serial: 'FS-006',
@@ -119,7 +138,7 @@ export const stamps = [
 		project: 'mosaic',
 		title: 'Mosaic',
 		motif: 'mosaic',
-		palette: [FOREST, LIME, PAPER],
+		palette: [STREAM, CREAM, LIME],
 		format: 'landscape',
 		denom: 'LIVE',
 		serial: 'FS-007',
@@ -133,7 +152,7 @@ export const stamps = [
 		project: 'croon',
 		title: 'Croon',
 		motif: 'croon',
-		palette: [PAPER, INK, OCHRE],
+		palette: [LOUNGE, CREAM, OCHRE],
 		format: 'square',
 		denom: '2:26',
 		serial: 'FS-009',
@@ -147,7 +166,7 @@ export const stamps = [
 		project: 'bleep',
 		title: 'Bleep',
 		motif: 'bleep',
-		palette: [PAPER, INK, RED],
+		palette: [BLEEP, CREAM, INK],
 		format: 'square',
 		denom: '#@!',
 		serial: 'FS-008',
@@ -161,7 +180,7 @@ export const stamps = [
 		project: 'yappy',
 		title: 'Yappy',
 		motif: 'yappy',
-		palette: [CREAM, INK, RED],
+		palette: [HOTPINK, INK, YELLOW],
 		format: 'portrait',
 		denom: 'LOUD',
 		serial: 'FS-019',
@@ -189,7 +208,7 @@ export const stamps = [
 		project: 'nook',
 		title: 'Nook',
 		motif: 'nook',
-		palette: [PAPER, FOREST, LIME],
+		palette: [MEADOW, CREAM, LIME],
 		format: 'landscape',
 		denom: '1 ROOM',
 		serial: 'FS-021',
@@ -202,7 +221,7 @@ export const stamps = [
 		id: 'club',
 		title: 'Member',
 		motif: 'club',
-		palette: [INK, CREAM, RED],
+		palette: [CLUB, CREAM, PINK],
 		format: 'square',
 		denom: 'VIP',
 		serial: 'FS-022',
@@ -217,7 +236,7 @@ export const stamps = [
 		id: 'explorer',
 		title: 'Said hello',
 		motif: 'explorer',
-		palette: [PAPER, INK, RED],
+		palette: [MUSTARD, INK, RED],
 		format: 'portrait',
 		denom: 'HI',
 		serial: 'FS-010',
@@ -230,7 +249,7 @@ export const stamps = [
 		id: 'desk',
 		title: 'Rearranged',
 		motif: 'desk',
-		palette: [CREAM, INK, OCHRE],
+		palette: [CORK, CREAM, YELLOW],
 		format: 'portrait',
 		denom: '1 NOTE',
 		serial: 'FS-018',
@@ -256,7 +275,7 @@ export const stamps = [
 		id: 'log',
 		title: 'Archivist',
 		motif: 'log',
-		palette: [CREAM, FOREST, OCHRE],
+		palette: [LEATHER, CREAM, OCHRE],
 		format: 'landscape',
 		denom: '2022',
 		serial: 'FS-012',
@@ -282,7 +301,7 @@ export const stamps = [
 		id: 'vote',
 		title: 'Had a say',
 		motif: 'vote',
-		palette: [PAPER, RED, INK],
+		palette: [RED, CREAM, YELLOW],
 		format: 'portrait',
 		denom: 'IIII',
 		serial: 'FS-014',
@@ -295,7 +314,7 @@ export const stamps = [
 		id: 'toys',
 		title: 'Fidget',
 		motif: 'toys',
-		palette: [CREAM, RED, FOREST],
+		palette: [BLUE, CREAM, OCHRE],
 		format: 'square',
 		denom: '✂',
 		serial: 'FS-015',
@@ -308,7 +327,7 @@ export const stamps = [
 		id: 'wink',
 		title: 'Small print',
 		motif: 'wink',
-		palette: [PAPER, INK, RED],
+		palette: [PLUM, CREAM, PINK],
 		format: 'tall',
 		denom: '?',
 		serial: 'FS-016',
@@ -321,7 +340,7 @@ export const stamps = [
 		id: 'post',
 		title: 'Last post',
 		motif: 'post',
-		palette: [FOREST, PAPER, RED],
+		palette: [AIRMAIL, CREAM, RED],
 		format: 'landscape',
 		denom: 'FIN',
 		serial: 'FS-017',
