@@ -8,6 +8,7 @@ import DeskToys from '../components/DeskToys.astro';
 import Explorer from '../components/Explorer.astro';
 import Featured from '../components/Featured.astro';
 import Board from '../components/Board.astro';
+import Club from '../components/Club.astro';
 import FieldGuide from '../components/FieldGuide.astro';
 import BackRoom from '../components/BackRoom.astro';
 import SharedStudio from '../components/SharedStudio.astro';
@@ -263,6 +264,8 @@ const fmtWhen = (w: string) =>
 
 		<Board />
 
+		<Club />
+
 		<FieldGuide />
 
 		<!-- ============ about: a manila dossier ============ -->
@@ -348,19 +351,21 @@ const fmtWhen = (w: string) =>
 								<h3 class="timeline-title cat-title">Shipping record</h3>
 								<p class="timeline-note label">dates from the archive, oldest first</p>
 								<div class="tl-wrap">
-									<span class="tl-rule" aria-hidden="true">
-										<span class="tl-fill" />
-									</span>
-									<ol class="tl" role="list">
-										{shipped.map((s) => (
-											<li class="tl-item">
-												<span class="tl-when label">{fmtWhen(s.when)}</span>
-												<a class="tl-name" href={`#row-${s.id}`}>
-													{s.name}
-												</a>
-											</li>
-										))}
-									</ol>
+									<div class="tl-track">
+										<span class="tl-rule" aria-hidden="true">
+											<span class="tl-fill" />
+										</span>
+										<ol class="tl" role="list">
+											{shipped.map((s) => (
+												<li class="tl-item">
+													<span class="tl-when label">{fmtWhen(s.when)}</span>
+													<a class="tl-name" href={`#row-${s.id}`}>
+														{s.name}
+													</a>
+												</li>
+											))}
+										</ol>
+									</div>
 								</div>
 							</div>
 						)
@@ -419,7 +424,7 @@ const fmtWhen = (w: string) =>
 			<div class="post-small">
 				<a href="#top" class="post-top">Back to the door ↑</a>
 				<p>
-					© 2026 Mayur Jivani.{' '}
+					© {new Date().getFullYear()} Mayur Jivani.{' '}
 					<button class="post-wink" type="button" data-clue="wink">Named in a mood, kept out of habit.</button>
 				</p>
 			</div>
@@ -2193,11 +2198,16 @@ const fmtWhen = (w: string) =>
 		font-size: 1.8rem;
 	}
 	.tl-wrap {
-		position: relative;
 		margin-top: 1.2rem;
-		padding-top: 1.4rem;
 		overflow-x: auto;
 		scrollbar-width: thin;
+	}
+	/* The rule lives in the scrolled track, so it runs under every tick rather than stopping at the visible edge. */
+	.tl-track {
+		position: relative;
+		width: max-content;
+		min-width: 100%;
+		padding-top: 1.4rem;
 	}
 	.tl-rule {
 		position: absolute;
@@ -2217,8 +2227,8 @@ const fmtWhen = (w: string) =>
 		list-style: none;
 		display: grid;
 		grid-auto-flow: column;
-		grid-auto-columns: minmax(6.5rem, 1fr);
-		gap: 0.5rem;
+		grid-auto-columns: minmax(5rem, 1fr);
+		gap: 0.4rem;
 	}
 	.tl-item {
 		position: relative;

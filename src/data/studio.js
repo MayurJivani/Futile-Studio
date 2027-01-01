@@ -22,11 +22,12 @@ export const shelfOf = {
 	hunch: 'Games',
 	chorusify: 'Games',
 	bleep: 'Games',
-	curio: 'Games',
-	avalon: 'Games',
+	yappy: 'Games',
 	patina: 'Experiments',
 	knock: 'Experiments',
 	mosaic: 'Tools',
+	atlas: 'Tools',
+	nook: 'Tools',
 };
 
 /** Public repositories only. Private ones (Knock) get no link. */
@@ -38,8 +39,6 @@ export const sourceOf = {
 	chorusify: 'https://github.com/MayurJivani/Chorus',
 	croon: 'https://github.com/MayurJivani/Croon',
 	bleep: 'https://github.com/MayurJivani/Bleep',
-	curio: 'https://github.com/MayurJivani/curio',
-	avalon: 'https://github.com/MayurJivani/avalon',
 };
 
 /** Status words a stranger understands, mapped from the studio's own stamps. */
@@ -128,8 +127,9 @@ export const featured = [
 /** @type {Record<string, string>} */
 export const thumbOf = {
 	bleep: 'shots/bleep-d.webp',
-	curio: 'shots/curio-d.webp',
-	avalon: 'shots/avalon-d.webp',
+	yappy: 'shots/yappy-d.webp',
+	atlas: 'shots/atlas-d.webp',
+	nook: 'shots/nook-d.webp',
 	patina: 'shots/patina-d.webp',
 	...Object.fromEntries(featured.map((f) => [f.id, f.shot.src])),
 };
