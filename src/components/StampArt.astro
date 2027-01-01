@@ -106,6 +106,11 @@ const art = { x: pad + 5, y: top, w: W - 2 * (pad + 5), h: H - top - bottom };
 					{s.motif === 'wink' && <path d="M14 44h32" stroke-width="2.4" />}
 					{s.motif === 'post' && <path d="M14 20l16 12 16-12" stroke-width="2.4" />}
 					{s.motif === 'desk' && <path d="M8 46c6-2 10-6 14-12" stroke-width="2.4" stroke-dasharray="2 4" />}
+					{s.motif === 'bleep' && <path d="M17 27h26" stroke-width="5" />}
+					{s.motif === 'yappy' && <path d="M46 20l6-4M48 30h7M46 40l6 4" stroke-width="2.4" />}
+					{s.motif === 'atlas' && <ellipse cx="30" cy="30" rx="24" ry="8" stroke-width="2" transform="rotate(-20 30 30)" />}
+					{s.motif === 'nook' && <circle cx="37" cy="37" r="5" stroke-width="2.4" />}
+					{s.motif === 'club' && <circle cx="30" cy="30" r="21" stroke-width="2" stroke-dasharray="3 3" />}
 				</g>
 				<g stroke={ink} stroke-width="1.8">
 					{
@@ -288,6 +293,50 @@ const art = { x: pad + 5, y: top, w: W - 2 * (pad + 5), h: H - top - bottom };
 								<path d="M18 24q12-10 24 0" />
 								<path d="M20 34a4 4 0 0 1 8 0M34 32h8" stroke-width="2.2" />
 								<path d="M24 42q6 5 12 0" />
+							</g>
+						)
+					}
+					{
+						s.motif === 'bleep' && (
+							<g>
+								<path d="M12 16h36v22H26l-8 7v-7h-6z" fill={paper} />
+								<rect x="17" y="24" width="26" height="6" fill={ink} stroke="none" />
+							</g>
+						)
+					}
+					{
+						s.motif === 'yappy' && (
+							<g>
+								<path d="M12 26h8l20-10v28L20 34h-8z" fill={paper} />
+								<path d="M16 34l3 12h6l-2-11" />
+							</g>
+						)
+					}
+					{
+						s.motif === 'atlas' && (
+							<g>
+								<circle cx="30" cy="30" r="15" fill={paper} stroke-width="2.6" />
+								<circle cx="30" cy="30" r="9" fill={ink} stroke="none" />
+								<circle cx="27" cy="27" r="2" fill={paper} stroke="none" />
+								<circle cx="33" cy="33" r="1.3" fill={paper} stroke="none" />
+								<circle cx="50" cy="20" r="2.2" fill={ink} stroke="none" />
+							</g>
+						)
+					}
+					{
+						s.motif === 'nook' && (
+							<g>
+								<rect x="12" y="16" width="36" height="32" fill={paper} />
+								<path d="M12 24h36M20 12v7M40 12v7" />
+								{[0, 1, 2].flatMap((r) => [0, 1, 2, 3].map((c) => <rect x={16 + c * 8} y={28 + r * 6} width="4" height="3" fill={ink} stroke="none" />))}
+							</g>
+						)
+					}
+					{
+						s.motif === 'club' && (
+							<g>
+								<path d="M30 12l5 12 13 1-10 8 4 13-12-7-12 7 4-13-10-8 13-1z" fill={paper} />
+								<circle cx="30" cy="31" r="3" fill={ink} stroke="none" />
 							</g>
 						)
 					}
