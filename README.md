@@ -18,7 +18,7 @@
 
 ## Overview
 
-This is the site at [futile.studio](https://futile.studio). It is a static Astro build with a small Express + SQLite backend next to it. The homepage is a desk: a board of the projects I have open, a workbench, a featured spread, an explorer you can wave at, and a shared studio where you can see other visitors' cursors if you turn that on.
+This is the site at [futile.studio](https://futile.studio). It is a static Astro build with a small Express + SQLite backend next to it. The homepage is a desk: a board of the projects I have open, a shelf for [Futile Club](https://club.futile.studio) (the arcade my party games live in), a workbench, a featured spread, an explorer you can wave at, and a shared studio where you can see other visitors' cursors if you turn that on.
 
 Around it there are a few side rooms:
 
